@@ -4,4 +4,4 @@ WORKDIR /work
 COPY services/eval-runner/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 COPY evalkit /work/evalkit
-ENTRYPOINT ["python"]
+# 不设 ENTRYPOINT：每次 compose run 自行给出要执行的模块，避免参数被解释成脚本名
