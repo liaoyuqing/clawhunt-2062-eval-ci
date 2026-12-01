@@ -39,6 +39,15 @@ services:
         condition: service_healthy
     environment:
       EVAL_SERVICE_URL: http://ai-eval:8080
+      # 运行标识透传进容器，报告与通知里才能写真实的触发方式、提交号与运行链接
+      GITHUB_SERVER_URL: ${GITHUB_SERVER_URL:-}
+      GITHUB_REPOSITORY: ${GITHUB_REPOSITORY:-}
+      GITHUB_SHA: ${GITHUB_SHA:-}
+      GITHUB_REF_NAME: ${GITHUB_REF_NAME:-}
+      GITHUB_EVENT_NAME: ${GITHUB_EVENT_NAME:-}
+      GITHUB_RUN_ID: ${GITHUB_RUN_ID:-}
+      GITHUB_RUN_ATTEMPT: ${GITHUB_RUN_ATTEMPT:-}
+      GITHUB_WORKFLOW: ${GITHUB_WORKFLOW:-}
     volumes:
       - ./artifacts:/work/artifacts
       - ./evals:/work/evals:ro
