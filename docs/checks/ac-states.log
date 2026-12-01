@@ -51,3 +51,8 @@
 
 - 本目录的证据文件由一次提交带上 main 分支。该分支已开启必需状态检查，直接更新被拒（HTTP 422，Required status check "eval" is expected），因此提交证据时临时关闭了「管理员同样受约束」这一项，提交完成后立即恢复为开启；本文件与 docs/checks/branch-protection.json 记录的都是恢复后的状态。
 - 证据提交只改动 docs/ 目录，不触发评测流水线（路径过滤只覆盖 prompts/、services/ai-eval/、evals/、evalkit/ 与工作流自身），因此这次提交没有对应的运行记录，也不影响任何一次已记录的运行结论。
+
+## 截图补充
+
+- PR #4 的对话页与检查页在网页直连恢复后补拍：`docs/screenshots/ac2-pr4-single-comment.png`（两次推送后仍只有一条机器人评论，正文为 `触发 pull_request，提交 9d0c197`）、`docs/screenshots/ac2-pr4-checks-passed.png`。
+- PR #1 的那张截图产生于运行标识透传修复之前，正文里的触发方式仍是 local，属已修复的历史现象，保留原样不修改。

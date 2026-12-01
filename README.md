@@ -88,7 +88,7 @@ python -m unittest discover -s tests -v
 | 验收项 | 做法 | 证据 |
 | --- | --- | --- |
 | 1 改坏提示词的 PR 冒烟失败、无法合并 | 分支 `feature/relax-refusal` 把 `resource_match` 的 `refusal_policy` 由 `refuse` 改成 `none`，静态检查仍通过，冒烟在 `eval-gate` 判负；分支保护把 `eval` 设为必需状态检查（管理员同样受约束） | `docs/checks/branch-protection.json`、`docs/checks/merge-block.json`（合并尝试返回 405 Required status check "eval" is failing）、`docs/checks/run-records.json`、`docs/checks/gate-log.txt`、`docs/screenshots/ac1-pr2-checks.png`、`docs/screenshots/ac1-run-gate-failed.png` |
-| 2 同一 PR 推两次只有 1 条评论且已更新 | 评论正文带隐藏标记 `<!-- eval-report-comment -->`，先按标记找到已有评论再 PATCH，不新增；两次运行后拉 `issues/{n}/comments` 存档 | `docs/checks/pr-comments.json`（PR #1 两次运行、PR #4 两次运行均只有 1 条评论且 updated_at 变化）、`docs/checks/run-records.json`、`docs/screenshots/ac2-pr1-single-comment.png` |
+| 2 同一 PR 推两次只有 1 条评论且已更新 | 评论正文带隐藏标记 `<!-- eval-report-comment -->`，先按标记找到已有评论再 PATCH，不新增；两次运行后拉 `issues/{n}/comments` 存档 | `docs/checks/pr-comments.json`（PR #1 两次运行、PR #4 两次运行均只有 1 条评论且 updated_at 变化）、`docs/checks/run-records.json`、`docs/screenshots/ac2-pr1-single-comment.png`、`docs/screenshots/ac2-pr4-single-comment.png`（PR #4 两次推送后仍只有一条，正文显示真实触发方式） |
 | 3 日志无密钥明文 | 流水线内 `evalkit.secret_scan`（形态 + 真实密钥值比对 + 正样本自测）；另把整份 Actions 日志导出，用真实密钥值逐字比对再做形态正则二次扫描 | `docs/checks/secret-scan.log`、`docs/checks/log-secret-scan.txt`（132448 字符、命中 0） |
 | 4 冒烟总耗时 ≤ 20 分钟 | 流水线内按预算 1200 秒强制核对；另从 run 的 job 起止时间核算 | `docs/checks/timing.txt`（实测 25 到 46 秒）、`docs/checks/run-records.json` |
 

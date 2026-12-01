@@ -15,4 +15,11 @@
 | `timing.txt` | AC4 | 按 job 起止时间核算的冒烟耗时（25 到 46 秒）与 1200 秒预算 |
 | `ac-states.log` | 全部 | 按时间顺序的验收状态，含运行号、评论 id、合并响应、证据文件名 |
 
-截图在 `docs/screenshots/`：`ac1-pr2-checks.png`（PR #2 的检查失败）、`ac1-run-gate-failed.png`（失败运行页）、`ac2-pr1-single-comment.png`（同一 PR 仅一条评论）、`ac4-actions-runs.png`（运行列表）。
+截图在 `docs/screenshots/`：
+
+- `ac1-pr2-checks.png` 与 `ac1-pr2-checks-alt.png`：PR #2 的检查页，`eval` 为失败（alt 版本带失败时长 29 秒与注释入口）。
+- `ac1-run-gate-failed.png`：失败运行页，Status Failure、总时长 34 秒、构件 eval-report-46684792880-smoke。
+- `ac2-pr1-single-comment.png`：PR #1 合并页，只有一条机器人评论。该评论产生于运行标识透传修复之前，正文里的触发方式显示为 local，属已修复的历史现象。
+- `ac2-pr4-single-comment.png`：PR #4 两次推送后的对话页，仍然只有一条机器人评论，正文已显示真实的 `触发 pull_request，提交 9d0c197`。
+- `ac2-pr4-checks-passed.png`：PR #4 检查页，`eval` 通过。
+- `ac4-actions-runs.png`：运行列表。
