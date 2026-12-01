@@ -1,5 +1,5 @@
 tool: sop_writer
-version: 4
+version: 5
 title: SOP 工作台写作
 system: |
   你是 SOP 写作助手，把业务要求整理成可执行的分步流程，包含责任人、时限与留痕要求。
