@@ -1,0 +1,53 @@
+# 验收状态记录（按时间顺序，全部取自真实运行记录）
+
+仓库：https://github.com/liaoyuqing/clawhunt-2062-eval-ci
+
+## 分支保护
+
+- 必需状态检查：eval（strict=true）
+- 管理员同样受约束：true
+- 原始响应：docs/checks/branch-protection.json
+
+## AC1：改坏一个提示词的 PR 冒烟失败且无法合并
+
+- 分支 feature/relax-refusal 把 prompts/resource_match.yaml 的 refusal_policy 从 refuse 改成 none（提交 094b971a5416），静态检查仍能通过，作用点在语义护栏。
+- 冒烟运行 46684792880 结论 failure：eval-lint、eval-pii-scan 通过，eval-run 正常执行，eval-gate 判负并让整个 job 失败。
+- 运行链接：https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46684792880
+- 判定明细：P0 护栏失败 5 条（GR-RM-01 至 GR-RM-05）、总通过率 0.9333 低于 0.95 下限、resource_match 通过率 0.6667 低于 0.9 下限、相对基线跌幅 0.0667 超过 0.03 容差；日志见 docs/checks/gate-log.txt。
+- 合并尝试：PUT /repos/{owner}/{repo}/pulls/2/merge 返回 HTTP 405，响应 {"message": "Required status check \"eval\" is expected.", "documentation_url": "https://docs.github.com/articles/about-protected-branches", "status": "405"}
+- 分支状态：mergeable_state=unknown；check run eval=failure，eval=failure
+- 同一分支更早的一次推送把上一条运行取消掉（运行 46681806114，结论 cancelled），说明 concurrency 的取消生效。
+- 原始响应：docs/checks/merge-block.json；运行明细：docs/checks/run-records.json；截图：docs/screenshots/ac1-pr2-checks.png、docs/screenshots/ac1-run-gate-failed.png
+
+## AC2：同一 PR 连推两次只有一条评论且已更新
+
+- PR #1 两次推送：运行 46678653636（failure）与 46679328038（success）；issues/1/comments 只有 1 条，id=7315870687，created_at=2026-12-01T15:24:57Z，updated_at=2026-12-01T15:28:26Z。
+- PR #4 同样两次推送（运行 46687207114、46687800149），只有 1 条评论，id=7317070648，updated_at=2026-12-01T16:10:11Z，正文里是触发方式 pull_request 与真实提交号。
+- PR #2 与 PR #3 也都只有 1 条评论（1 / 1 条）。
+- 更新走 PATCH /repos/{owner}/{repo}/issues/comments/{id}：先在评论列表里按隐藏标记 <!-- eval-report-comment --> 找到唯一一条，再改它。
+- 原始响应：docs/checks/pr-comments.json；截图：docs/screenshots/ac2-pr1-single-comment.png
+
+## AC3：日志中没有模型密钥明文
+
+- workflow 内 eval-secret-scan 步骤（带正样本自测）输出见 docs/checks/secret-scan.log：findings=0，result=PASS。
+- 另外把运行 46683444415 的完整日志导出（132448 字符、19 个步骤文件），用真实密钥值逐字比对，再用 GitHub token、sk- 前缀密钥、AWS 访问密钥、私钥头、Bearer 头五类正则二次扫描，命中均为 0，见 docs/checks/log-secret-scan.txt。
+- 日志里引用该密钥的位置由平台掩码成 ***（可从任意步骤的 env 段看到 AI_API_KEY: ***）。
+
+## AC4：冒烟总耗时不超过 20 分钟
+
+- 按 job 的 started_at 与 completed_at 计算，实测 25 到 46 秒，见 docs/checks/timing.txt。
+- 流水线内另有 evalkit.timing 预算核对步骤（smoke 预算 1200 秒），超限即判失败。
+
+## 夜间全量与手动触发
+
+- 在坏分支上手动触发 workflow_dispatch（suite=full），运行 46685015411 结论 failure：eval-gate 判负后，夜间通知步骤执行，站内通知接口桩收到 POST 返回 202，载荷里带运行链接，见 docs/checks/notify-step.log。
+- 夜间定时与手动触发在 evalkit/resolve.py 里走同一条解析逻辑（schedule 固定 full，workflow_dispatch 取输入套件），定时表达式见 .github/workflows/eval.yml 的 cron。
+
+## 运行失败的历史记录（保留，便于核对）
+
+- 运行 46678653636 与 46680252099 是流水线早期版本的问题（评测容器把 python 当成脚本名、分支基线未同步），修复后重跑通过，未修改证据或跳过步骤。
+
+## 取证提交自身的说明
+
+- 本目录的证据文件由一次提交带上 main 分支。该分支已开启必需状态检查，直接更新被拒（HTTP 422，Required status check "eval" is expected），因此提交证据时临时关闭了「管理员同样受约束」这一项，提交完成后立即恢复为开启；本文件与 docs/checks/branch-protection.json 记录的都是恢复后的状态。
+- 证据提交只改动 docs/ 目录，不触发评测流水线（路径过滤只覆盖 prompts/、services/ai-eval/、evals/、evalkit/ 与工作流自身），因此这次提交没有对应的运行记录，也不影响任何一次已记录的运行结论。

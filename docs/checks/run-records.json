@@ -1,0 +1,895 @@
+{
+  "repository": "liaoyuqing/clawhunt-2062-eval-ci",
+  "collected_at": "2026-12-01T16:15:57Z",
+  "runs": [
+    {
+      "label": "pr1-run1-compose-entrypoint-bug",
+      "run_id": 46678653636,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46678653636",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "head_branch": "feature/prompt-tune",
+      "head_sha": "c4060af3a081c07d1cbb7afb98f24cd330a1dded",
+      "created_at": "2026-12-01T15:24:17Z",
+      "run_started_at": "2026-12-01T15:24:17Z",
+      "updated_at": "2026-12-01T15:25:03Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "failure",
+          "started_at": "2026-12-01T15:24:21Z",
+          "completed_at": "2026-12-01T15:25:02Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "failure"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "failure"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pr1-run2-success-second-push",
+      "run_id": 46679328038,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46679328038",
+      "event": "pull_request",
+      "conclusion": "success",
+      "head_branch": "feature/prompt-tune",
+      "head_sha": "66421133b057f791e9148fdd395707d291fb7be6",
+      "created_at": "2026-12-01T15:27:41Z",
+      "run_started_at": "2026-12-01T15:27:41Z",
+      "updated_at": "2026-12-01T15:28:32Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "success",
+          "started_at": "2026-12-01T15:27:45Z",
+          "completed_at": "2026-12-01T15:28:31Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "success"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pr2-cancelled-by-newer-push",
+      "run_id": 46681806114,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46681806114",
+      "event": "pull_request",
+      "conclusion": "cancelled",
+      "head_branch": "feature/relax-refusal",
+      "head_sha": "3bdcb713eca1951a492877a5f468ffbc18eb7411",
+      "created_at": "2026-12-01T15:39:59Z",
+      "run_started_at": "2026-12-01T15:39:59Z",
+      "updated_at": "2026-12-01T15:40:39Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-01T15:40:03Z",
+          "completed_at": "2026-12-01T15:40:38Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "cancelled"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "failure"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pr2-broken-prompt-gate-fail",
+      "run_id": 46684792880,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46684792880",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "head_branch": "feature/relax-refusal",
+      "head_sha": "094b971a541698b250d444e6c97595eee379c9dc",
+      "created_at": "2026-12-01T15:54:48Z",
+      "run_started_at": "2026-12-01T15:54:48Z",
+      "updated_at": "2026-12-01T15:55:22Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "failure",
+          "started_at": "2026-12-01T15:54:52Z",
+          "completed_at": "2026-12-01T15:55:21Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "failure"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "manual-full-fail-notify",
+      "run_id": 46685015411,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46685015411",
+      "event": "workflow_dispatch",
+      "conclusion": "failure",
+      "head_branch": "feature/relax-refusal",
+      "head_sha": "094b971a541698b250d444e6c97595eee379c9dc",
+      "created_at": "2026-12-01T15:55:53Z",
+      "run_started_at": "2026-12-01T15:55:53Z",
+      "updated_at": "2026-12-01T15:56:20Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "failure",
+          "started_at": "2026-12-01T15:55:58Z",
+          "completed_at": "2026-12-01T15:56:19Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "failure"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "success"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pr4-run1-compose-meta-success",
+      "run_id": 46687207114,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46687207114",
+      "event": "pull_request",
+      "conclusion": "success",
+      "head_branch": "feature/comment-meta",
+      "head_sha": "4a74d840306ae29cc68386d7bf26ee4198fb1997",
+      "created_at": "2026-12-01T16:06:44Z",
+      "run_started_at": "2026-12-01T16:06:44Z",
+      "updated_at": "2026-12-01T16:07:24Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "success",
+          "started_at": "2026-12-01T16:06:47Z",
+          "completed_at": "2026-12-01T16:07:24Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "success"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pr4-run2-success-second-push",
+      "run_id": 46687800149,
+      "run_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46687800149",
+      "event": "pull_request",
+      "conclusion": "success",
+      "head_branch": "feature/comment-meta",
+      "head_sha": "751ab7f49294bbe26f7db266d68128bd684a0dae",
+      "created_at": "2026-12-01T16:09:44Z",
+      "run_started_at": "2026-12-01T16:09:44Z",
+      "updated_at": "2026-12-01T16:10:17Z",
+      "jobs": [
+        {
+          "name": "eval",
+          "conclusion": "success",
+          "started_at": "2026-12-01T16:09:47Z",
+          "completed_at": "2026-12-01T16:10:16Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "安装流水线依赖",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "流水线自测",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "解析本次套件",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "eval-lint",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "eval-pii-scan",
+              "conclusion": "success"
+            },
+            {
+              "number": 9,
+              "name": "启动被测服务（评测模式）",
+              "conclusion": "success"
+            },
+            {
+              "number": 10,
+              "name": "eval-run",
+              "conclusion": "success"
+            },
+            {
+              "number": 11,
+              "name": "eval-gate（护栏 + 回归判定）",
+              "conclusion": "success"
+            },
+            {
+              "number": 12,
+              "name": "冒烟耗时上限核对",
+              "conclusion": "success"
+            },
+            {
+              "number": 13,
+              "name": "eval-report",
+              "conclusion": "success"
+            },
+            {
+              "number": 14,
+              "name": "密钥明文自查",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "上传 HTML 报告与日志",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "PR 内发布或更新评测摘要评论",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "夜间全量失败通知负责人（接口桩）",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 18,
+              "name": "清理容器",
+              "conclusion": "success"
+            },
+            {
+              "number": 35,
+              "name": "Post 准备 Python",
+              "conclusion": "success"
+            },
+            {
+              "number": 36,
+              "name": "Post 检出代码",
+              "conclusion": "success"
+            },
+            {
+              "number": 37,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

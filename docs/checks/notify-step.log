@@ -1,0 +1,32 @@
+﻿2026-12-01T15:56:17.4878825Z ##[group]Run docker compose run --rm --no-deps \
+2026-12-01T15:56:17.4879063Z [36;1mdocker compose run --rm --no-deps \[0m
+2026-12-01T15:56:17.4879329Z [36;1m  -e GITHUB_SERVER_URL -e GITHUB_REPOSITORY -e GITHUB_RUN_ID -e GITHUB_REF_NAME \[0m
+2026-12-01T15:56:17.4879571Z [36;1m  eval-runner \[0m
+2026-12-01T15:56:17.4879720Z [36;1m  python -m evalkit.notify \[0m
+2026-12-01T15:56:17.4879884Z [36;1m  --suite "full" \[0m
+2026-12-01T15:56:17.4880058Z [36;1m  --reason "workflow_dispatch 触发，见运行记录" \[0m
+2026-12-01T15:56:17.4880241Z [36;1m  --out artifacts/notify.json[0m
+2026-12-01T15:56:17.4907877Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:56:17.4908044Z env:
+2026-12-01T15:56:17.4908262Z   AI_BASE_URL: ***
+2026-12-01T15:56:17.4908449Z   AI_API_KEY: ***
+2026-12-01T15:56:17.4908577Z   AI_MODEL: mock-eval-1
+2026-12-01T15:56:17.4908712Z   PR_NUMBER: 
+2026-12-01T15:56:17.4910096Z   GITHUB_TOKEN: ***
+2026-12-01T15:56:17.4910265Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:56:17.4910543Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T15:56:17.4910823Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:56:17.4911046Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:56:17.4911270Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:56:17.4911499Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T15:56:17.4911704Z   GITHUB_SERVER_URL: https://github.com
+2026-12-01T15:56:17.4911902Z   GITHUB_REPOSITORY: liaoyuqing/clawhunt-2062-eval-ci
+2026-12-01T15:56:17.4912087Z   GITHUB_RUN_ID: 46685015411
+2026-12-01T15:56:17.4912442Z   GITHUB_REF_NAME: feature/relax-refusal
+2026-12-01T15:56:17.4912607Z ##[endgroup]
+2026-12-01T15:56:17.5673266Z  Container eval-pipeline-eval-runner-run-1b233b428bfb Creating 
+2026-12-01T15:56:17.5882619Z  Container eval-pipeline-eval-runner-run-1b233b428bfb Created 
+2026-12-01T15:56:17.7358416Z [eval] notify=sent
+2026-12-01T15:56:17.7358726Z [eval] status=202
+2026-12-01T15:56:17.7359053Z [eval] receipt={"status":"accepted","log":"/data/notify.log"}
+2026-12-01T15:56:17.7359560Z [eval] run_url=https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46685015411

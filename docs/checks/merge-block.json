@@ -1,0 +1,32 @@
+{
+  "repository": "liaoyuqing/clawhunt-2062-eval-ci",
+  "pull_request": 2,
+  "head_sha": "094b971a541698b250d444e6c97595eee379c9dc",
+  "mergeable": null,
+  "mergeable_state": "unknown",
+  "merge_attempt": {
+    "method": "PUT /repos/{owner}/{repo}/pulls/2/merge",
+    "status": 405,
+    "response": {
+      "message": "Required status check \"eval\" is expected.",
+      "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+      "status": "405"
+    }
+  },
+  "check_runs": [
+    {
+      "name": "eval",
+      "status": "completed",
+      "conclusion": "failure",
+      "details_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46685015411/job/142776498074"
+    },
+    {
+      "name": "eval",
+      "status": "completed",
+      "conclusion": "failure",
+      "details_url": "https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46684792880/job/142775692117"
+    }
+  ],
+  "note": "未登录访客看不到 PR 页面的合并按钮区，合并拦截以该 API 响应与 check run 结论为准。",
+  "collected_at": "2026-12-01T16:16:04Z"
+}

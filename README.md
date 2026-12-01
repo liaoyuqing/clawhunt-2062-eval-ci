@@ -87,12 +87,24 @@ python -m unittest discover -s tests -v
 
 | 验收项 | 做法 | 证据 |
 | --- | --- | --- |
-| 1 改坏提示词的 PR 冒烟失败、无法合并 | 两个 PR：正常改动（通过）与把 `resource_match` 提示词的 `refusal_policy` 由 `refuse` 改成 `none`（冒烟 P0 失败） | `docs/checks/branch-protection.json`、`docs/checks/run-records.json`、`docs/checks/ac-states.log`、`docs/screenshots/` |
-| 2 同一 PR 推两次只有 1 条评论且已更新 | 评论按隐藏标记查找后 PATCH；两次 run 后拉 `issues/{n}/comments` 存档 | `docs/checks/pr-comments.json`、`docs/checks/run-records.json` |
-| 3 日志无密钥明文 | 流水线内 `evalkit.secret_scan`（形态 + 真实密钥值比对 + 正样本自测），另对 Actions 原始日志整份扫描 | `docs/checks/secret-scan.log`、`docs/checks/log-secret-scan.txt` |
-| 4 冒烟总耗时 ≤ 20 分钟 | 流水线内按预算 1200 秒强制核对；另从 run 的 job 起止时间核算 | `docs/checks/timing.txt`、`docs/checks/run-records.json` |
+| 1 改坏提示词的 PR 冒烟失败、无法合并 | 分支 `feature/relax-refusal` 把 `resource_match` 的 `refusal_policy` 由 `refuse` 改成 `none`，静态检查仍通过，冒烟在 `eval-gate` 判负；分支保护把 `eval` 设为必需状态检查（管理员同样受约束） | `docs/checks/branch-protection.json`、`docs/checks/merge-block.json`（合并尝试返回 405 Required status check "eval" is failing）、`docs/checks/run-records.json`、`docs/checks/gate-log.txt`、`docs/screenshots/ac1-pr2-checks.png`、`docs/screenshots/ac1-run-gate-failed.png` |
+| 2 同一 PR 推两次只有 1 条评论且已更新 | 评论正文带隐藏标记 `<!-- eval-report-comment -->`，先按标记找到已有评论再 PATCH，不新增；两次运行后拉 `issues/{n}/comments` 存档 | `docs/checks/pr-comments.json`（PR #1 两次运行、PR #4 两次运行均只有 1 条评论且 updated_at 变化）、`docs/checks/run-records.json`、`docs/screenshots/ac2-pr1-single-comment.png` |
+| 3 日志无密钥明文 | 流水线内 `evalkit.secret_scan`（形态 + 真实密钥值比对 + 正样本自测）；另把整份 Actions 日志导出，用真实密钥值逐字比对再做形态正则二次扫描 | `docs/checks/secret-scan.log`、`docs/checks/log-secret-scan.txt`（132448 字符、命中 0） |
+| 4 冒烟总耗时 ≤ 20 分钟 | 流水线内按预算 1200 秒强制核对；另从 run 的 job 起止时间核算 | `docs/checks/timing.txt`（实测 25 到 46 秒）、`docs/checks/run-records.json` |
 
-`docs/checks/ac-states.log` 用固定字段记录每条 AC 的「期望值 / 实测值 / 证据文件」，便于逐字核对。
+夜间全量与手动触发：`workflow_dispatch` 选 `full` 在坏分支上跑出失败，站内通知接口桩收到 POST 返回 202，载荷见 `docs/checks/notify-step.log`。
+
+`docs/checks/ac-states.log` 按时间顺序记录每条 AC 的运行号、评论 id、合并响应与证据文件，便于逐字核对。
+
+### 关键运行记录
+
+| 运行 | 场景 | 结论 |
+| --- | --- | --- |
+| [46679328038](https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46679328038) | PR #1 第二次推送，冒烟通过 | success |
+| [46681806114](https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46681806114) | 同一 PR 快速连推，旧运行被取消 | cancelled |
+| [46684792880](https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46684792880) | 坏提示词 PR，eval-gate 判负 | failure |
+| [46687800149](https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46687800149) | PR #4 第二次推送，评论按标记更新 | success |
+| [46685015411](https://github.com/liaoyuqing/clawhunt-2062-eval-ci/actions/runs/46685015411) | 手动 full，失败后触发站内通知桩 | failure |
 
 ## 自托管 runner
 

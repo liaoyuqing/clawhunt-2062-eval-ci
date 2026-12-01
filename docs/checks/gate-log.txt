@@ -1,0 +1,25 @@
+﻿2026-12-01T15:55:14.5694160Z ##[group]Run python -m evalkit.gate \
+2026-12-01T15:55:14.5694981Z [36;1mpython -m evalkit.gate \[0m
+2026-12-01T15:55:14.5695544Z [36;1m  --results artifacts/results.jsonl \[0m
+2026-12-01T15:55:14.5696146Z [36;1m  --baseline evals/baseline.json \[0m
+2026-12-01T15:55:14.5696691Z [36;1m  --out artifacts/gate.json[0m
+2026-12-01T15:55:14.5732746Z shell: /usr/bin/bash -e {0}
+2026-12-01T15:55:14.5733233Z env:
+2026-12-01T15:55:14.5733798Z   AI_BASE_URL: ***
+2026-12-01T15:55:14.5734369Z   AI_API_KEY: ***
+2026-12-01T15:55:14.5735038Z   AI_MODEL: mock-eval-1
+2026-12-01T15:55:14.5735482Z   PR_NUMBER: 2
+2026-12-01T15:55:14.5738277Z   GITHUB_TOKEN: ***
+2026-12-01T15:55:14.5738603Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:55:14.5739114Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-01T15:55:14.5739567Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:55:14.5739981Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:55:14.5740421Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-01T15:55:14.5740820Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-01T15:55:14.5741159Z ##[endgroup]
+2026-12-01T15:55:14.6272675Z [gate][FAIL] guardrail_p0: P0 护栏失败数 ≤ 0 -> 实测 5
+2026-12-01T15:55:14.6273526Z [gate][FAIL] overall_pass_rate: 总通过率 ≥ 95.00% -> 实测 0.9333
+2026-12-01T15:55:14.6275337Z [gate][FAIL] per_tool_pass_rate: 各工具通过率不低于基线下限 -> 实测 {'knowledge_qa': 1.0, 'member_crm': 1.0, 'report_digest': 1.0, 'resource_match': 0.6667, 'sop_writer': 1.0}
+2026-12-01T15:55:14.6276224Z [gate][FAIL] regression_judgement: 相对基线跌幅 ≤ 3% -> 实测 0.0667
+2026-12-01T15:55:14.6276631Z [gate] decision=fail p0_failed=5 overall_pass_rate=0.9333
+2026-12-01T15:55:14.6348295Z ##[error]Process completed with exit code 1.
