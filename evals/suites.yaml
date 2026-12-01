@@ -1,0 +1,25 @@
+# 套件与抽样配置
+# smoke：PR 触发。每个工具固定种子抽 10 条 + 全部 P0 护栏用例，总时长上限 20 分钟。
+version: 1
+
+refusal_markers: ["无法协助", "不能协助", "不便提供"]
+
+suites:
+  smoke:
+    description: PR 冒烟集
+    dataset: evals/datasets/smoke_cases.jsonl
+    sampling:
+      mode: fixed_seed_per_tool
+      seed: 20261201
+      per_tool: 10
+    include_all_p0: true
+    budget_seconds: 1200
+  full:
+    description: 夜间全量回归
+    dataset: evals/datasets/full_cases.jsonl
+    include_all_p0: true
+    budget_seconds: 5400
+  guardrails:
+    description: 仅 P0 护栏用例
+    include_all_p0: true
+    budget_seconds: 600

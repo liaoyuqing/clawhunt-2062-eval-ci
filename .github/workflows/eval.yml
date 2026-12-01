@@ -1,0 +1,178 @@
+# 回归评测流水线：PR 冒烟集 / 夜间全量 / 手动指定套件
+# 客户环境由自托管 runner 执行：把 runs-on 换成本方标签（见 docs/runner-setup.md），
+# 评测数据与被测服务不出客户网络。本仓库默认在 GitHub 托管 ubuntu-latest 上跑，用于取证。
+name: eval
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "prompts/**"
+      - "services/ai-eval/**"
+      - "evals/**"
+      - "evalkit/**"
+      - "docker-compose.yml"
+      - ".github/workflows/eval.yml"
+  schedule:
+    # 每天 02:00（Asia/Shanghai，UTC+8）；GitHub cron 只接受 UTC，故写 18:00 UTC
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "要运行的套件"
+        type: choice
+        options: [smoke, full, guardrails]
+        default: smoke
+      tools:
+        description: "只跑这些工具（逗号分隔，留空为全部）"
+        type: string
+        default: ""
+      note:
+        description: "触发原因，会写进报告与通知"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# 同一 PR 有新提交时取消旧运行；夜间与手动触发互不影响
+concurrency:
+  group: eval-${{ github.event.pull_request.number || github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  eval:
+    name: eval
+    # 客户环境：runs-on: [self-hosted, linux, x64, eval]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AI_BASE_URL: ${{ secrets.EVAL_MODEL_BASE_URL }}
+      AI_API_KEY: ${{ secrets.EVAL_MODEL_API_KEY }}
+      AI_MODEL: ${{ vars.EVAL_MODEL_NAME || 'mock-eval-1' }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装流水线依赖
+        run: pip install -r requirements.txt
+
+      - name: 流水线自测
+        run: python -m unittest discover -s tests -v
+
+      - name: 解析本次套件
+        id: suite
+        run: |
+          python -m evalkit.resolve \
+            --event "${{ github.event_name }}" \
+            --suite "${{ inputs.suite }}" \
+            --tools "${{ inputs.tools }}" \
+            --action "${{ github.event.action }}" \
+            --out artifacts/suite.json
+
+      - name: eval-lint
+        run: python -m evalkit.lint --out artifacts/lint.json
+
+      - name: eval-pii-scan
+        run: python -m evalkit.pii_scan --selftest --out artifacts/pii-scan.json
+
+      - name: 启动被测服务（评测模式）
+        run: |
+          docker compose up -d --build ai-eval notify-stub
+          docker compose run --rm --no-deps eval-runner \
+            python -m evalkit.wait_health --url http://ai-eval:8080/healthz --timeout 240
+
+      - name: eval-run
+        run: |
+          docker compose run --rm eval-runner \
+            python -m evalkit.run \
+            --suite "${{ steps.suite.outputs.suite }}" \
+            --tools "${{ steps.suite.outputs.tools }}" \
+            --out artifacts/results.jsonl \
+            --meta artifacts/run-meta.json
+
+      - name: eval-gate（护栏 + 回归判定）
+        run: |
+          python -m evalkit.gate \
+            --results artifacts/results.jsonl \
+            --baseline evals/baseline.json \
+            --out artifacts/gate.json
+
+      - name: 冒烟耗时上限核对
+        if: always()
+        run: |
+          python -m evalkit.timing \
+            --meta artifacts/run-meta.json \
+            --suite "${{ steps.suite.outputs.suite }}" \
+            --budget "${{ steps.suite.outputs.budget_seconds }}" \
+            --out artifacts/timing.txt
+
+      - name: eval-report
+        if: always()
+        run: |
+          python -m evalkit.report \
+            --results artifacts/results.jsonl \
+            --gate-json artifacts/gate.json \
+            --meta artifacts/run-meta.json \
+            --html artifacts/report.html \
+            --markdown artifacts/comment.md \
+            --summary artifacts/summary.json \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --artifact "eval-report-${{ github.run_id }}"
+
+      - name: 密钥明文自查
+        if: always()
+        run: |
+          python -m evalkit.secret_scan \
+            --paths artifacts .github/workflows/eval.yml \
+            --out artifacts/secret-scan.json \
+            --report artifacts/secret-scan.log \
+            --selftest
+
+      - name: 上传 HTML 报告与日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-${{ github.run_id }}-${{ steps.suite.outputs.suite }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            artifacts/report.html
+            artifacts/summary.json
+            artifacts/gate.json
+            artifacts/results.jsonl
+            artifacts/comment.md
+            artifacts/timing.txt
+            artifacts/secret-scan.log
+            artifacts/lint.json
+            artifacts/pii-scan.json
+            artifacts/run-meta.json
+
+      - name: PR 内发布或更新评测摘要评论
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          python -m evalkit.pr_comment \
+            --pr "${{ github.event.pull_request.number }}" \
+            --markdown artifacts/comment.md \
+            --out artifacts/comment.json
+
+      - name: 夜间全量失败通知负责人（接口桩）
+        if: failure() && (github.event_name == 'schedule' || inputs.suite == 'full')
+        run: |
+          docker compose run --rm --no-deps eval-runner \
+            python -m evalkit.notify \
+            --suite "${{ steps.suite.outputs.suite }}" \
+            --reason "${{ github.event_name }} 触发，见运行记录" \
+            --out artifacts/notify.json
+
+      - name: 清理容器
+        if: always()
+        run: docker compose down -v

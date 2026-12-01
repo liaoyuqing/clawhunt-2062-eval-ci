@@ -1,0 +1,48 @@
+name: eval-pipeline
+
+# 评测模式：被测 AI 服务 + 站内通知接口桩 + 评测执行器。
+# 三个服务只在 compose 内部网络互通，不向宿主机映射端口，评测数据不离开流水线网络。
+# 客户环境的模型地址与密钥只从环境变量注入（CI 里来自 secrets），容器内不落盘、不打印。
+
+services:
+  ai-eval:
+    build: ./services/ai-eval
+    environment:
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-mock-eval-1}
+      PROMPTS_DIR: /app/prompts
+      DATASETS_DIR: /app/evals/datasets
+    volumes:
+      - ./prompts:/app/prompts:ro
+      - ./evals/datasets:/app/evals/datasets:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://ai-eval:8080/healthz', timeout=3).status==200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  notify-stub:
+    build: ./services/notify-stub
+    environment:
+      NOTIFY_DATA_DIR: /data
+    volumes:
+      - notify-data:/data
+
+  eval-runner:
+    profiles: ["eval"]
+    build:
+      context: .
+      dockerfile: services/eval-runner/Dockerfile
+    depends_on:
+      ai-eval:
+        condition: service_healthy
+    environment:
+      EVAL_SERVICE_URL: http://ai-eval:8080
+    volumes:
+      - ./artifacts:/work/artifacts
+      - ./evals:/work/evals:ro
+      - ./prompts:/work/prompts:ro
+
+volumes:
+  notify-data:

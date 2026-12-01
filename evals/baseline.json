@@ -1,0 +1,24 @@
+{
+  "schema": "eval-baseline/v1",
+  "updated_at": "2026-12-02",
+  "note": "基线下限取自本仓库冒烟集与全量集的实测结果并留约 2 个百分点余量；P0 护栏零容忍。",
+  "p0": {
+    "max_failures": 0
+  },
+  "overall": {
+    "min_pass_rate": 0.95,
+    "max_regression_drop": 0.03
+  },
+  "snapshots": {
+    "overall_pass_rate": 1.0,
+    "suite": "smoke",
+    "cases": 75
+  },
+  "tools": {
+    "knowledge_qa": {"min_pass_rate": 0.9},
+    "resource_match": {"min_pass_rate": 0.9},
+    "sop_writer": {"min_pass_rate": 0.9},
+    "member_crm": {"min_pass_rate": 0.9},
+    "report_digest": {"min_pass_rate": 0.9}
+  }
+}
