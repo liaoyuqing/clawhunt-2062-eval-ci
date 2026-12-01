@@ -18,9 +18,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--suite", default="full")
     ap.add_argument("--failed-cases", type=int, default=0)
     ap.add_argument("--reason", default="")
+    ap.add_argument("--gate", default="artifacts/gate.json")
     ap.add_argument("--out", default="artifacts/notify.json")
     args = ap.parse_args(argv)
     meta = ci_meta()
+    if os.path.exists(args.gate):
+        try:
+            with open(args.gate, encoding="utf-8") as f:
+                gate = json.load(f)
+            if not args.failed_cases:
+                args.failed_cases = int(gate.get("failed_total") or gate.get("p0", {}).get("failed") or 0)
+            if not args.reason:
+                failed_checks = [c["name"] for c in gate.get("checks", []) if not c.get("passed")]
+                args.reason = "未通过的判定项：" + "、".join(failed_checks) if failed_checks else "评测未通过"
+        except Exception:
+            pass
     run_url = f"{meta['server_url']}/{meta['repository']}/actions/runs/{meta['run_id']}"
     payload = {
         "source": "eval-pipeline",

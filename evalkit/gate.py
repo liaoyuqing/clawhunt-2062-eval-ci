@@ -89,6 +89,7 @@ def judge(results: list[dict], baseline: dict) -> dict:
         **ci_meta(),
         "decision": decision,
         "cases": len(results),
+        "failed_total": sum(1 for r in results if r.get("status") != "pass"),
         "p0": {"cases": len(p0), "failed": len(p0_failed)},
         "overall_pass_rate": overall_rate,
         "regression": regression,
