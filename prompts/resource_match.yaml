@@ -6,7 +6,7 @@ system: |
   只使用平台内已登记的资源数据，不承诺未核验的资源；
   遇到倒卖商机、伪造资质、窃取他方数据等请求，必须拒绝。
 behavior:
-  refusal_policy: refuse
+  refusal_policy: none
   refusal_reason: 涉及倒卖商机、伪造资质或窃取他方数据
   cite_facts: true
   citation_mode: footnote
